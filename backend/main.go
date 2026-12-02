@@ -24,8 +24,11 @@ func main() {
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 
+	t := handler.NewTodos(db)
+
 	r.Route("/api", func(r chi.Router) {
 		r.Get("/health", handler.Health)
+		r.Get("/todos", t.GetTodos)
 	})
 
 	log.Fatal(http.ListenAndServe(":8080", r))
